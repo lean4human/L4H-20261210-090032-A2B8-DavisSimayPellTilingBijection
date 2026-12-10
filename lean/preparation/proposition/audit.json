@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal binder includes n = 0, where one red square on the source side corresponds to the empty destination board.",
+      "clause": "all-lengths-and-bijection",
+      "conclusion": "For each n the required witness is an Equiv with inverses in both directions. Nonempty states existence of that witness in Prop.",
+      "definitions": "The left type is the sum of constrained two-toned tiling families and the right type is the ordered Pell tiling family at length n.",
+      "dependencies": "The textual correspondence uses the frozen definitions and the geometry of one-row tilings. The Lean file imports Mathlib.",
+      "hypotheses": "All tile restrictions are parameters of the two types. The target adds no parity, positivity or size hypothesis on n.",
+      "nonvacuity": "For every n the source contains the i = 0 tiling with one red unit square and n white unit squares. The destination contains an all-square tiling.",
+      "quantifiers": "The outer binder independently ranges over every natural board length n, exactly the nonnegative integers used in the frozen manuscript.",
+      "scope_and_credit": "The requested combinatorial explanation belongs to Davis and Simay in arXiv v1 §3.6. The frozen proposition specifies one concrete realization of that request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last admissible i has m in {0, 1, 2, 3}. At m = 0 all s terminal whites are unit tiles and the prefix consists of the required red squares.",
+      "clause": "indexed-summands",
+      "conclusion": "A term of the sigma type supplies the summand index and its legal tiling. This is the disjoint union counted by the right-hand side of the corrected identity.",
+      "definitions": "Set s = 2i, r = 2i + 1 and m = n − 4i. The board size m + r + s is then n + 1, and a sigma type tags each summand by i.",
+      "dependencies": "The index and lengths follow from Definition 2.1 and Proposition 3.45. The manuscript extends the count by zero at negative m.",
+      "hypotheses": "The upper bound follows from one cell for each of the 2i + 1 red squares and at least one for each of the 2i final white tiles.",
+      "nonvacuity": "At each admissible i the r red squares followed by s terminal white units and m extra white units placed before them give one valid tiling.",
+      "quantifiers": "For each natural n the index i runs from 0 through floor(n/4), inclusive, as the value of an element of Fin (n / 4 + 1).",
+      "scope_and_credit": "The preprint writes a sum over all i ≥ 0. Its finite support has exactly the bound used here under the negative-m convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s = 0 the tested prefix is empty. For s > 0 the length guard gives an actual suffix and extra whites may occur before it.",
+      "clause": "source-tiles-and-suffix",
+      "conclusion": "The subtype therefore represents the ordered two-toned tilings with exactly r red squares and an all-white suffix of s whole tiles.",
+      "definitions": "Option ℕ+ encodes the red unit square by none, and a white tile by some of its positive integer length. Tile boundaries are retained by the list.",
+      "dependencies": "The tile map and list sum use the two length cases in Target.lean. Definition 1.1 sets the tile colors and Definition 2.1 sets the suffix.",
+      "hypotheses": "The source subtype fixes the total length and red count, requires at least s tiles, and excludes the red-tile marker none from the first s entries of the reversed list.",
+      "nonvacuity": "The minimal tiling consisting of r reds followed by s white units satisfies all of the restrictions when m = 0.",
+      "quantifiers": "Every tile of each ordered source list is governed by the same length encoding. The count and terminal restrictions apply for each i in the sum.",
+      "scope_and_credit": "The ordered source tiles and suffix come from Davis and Simay, Definitions 1.1 and 2.1. The frozen Lean subtype specializes them to the Pell summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 only the empty list has total length zero. At n = 1 a single square can have either of the two colors.",
+      "clause": "pell-board-tiles",
+      "conclusion": "The destination type is exactly the stipulated two-color square and one-color domino tiling model, with distinct tile boundaries preserved.",
+      "definitions": "Option Bool has two values of the form some, distinguished by the Boolean color, and one none value for the domino. Their lengths are one and two respectively.",
+      "dependencies": "The model follows from the frozen Option Bool encoding and the fixed length function. Its link to the Pell numbers follows by decomposition at the first tile.",
+      "hypotheses": "The only additional condition on a destination tile list is that the sum of its positive tile lengths equals n.",
+      "nonvacuity": "For each n the list of n squares in a fixed color is an inhabitant of the destination subtype.",
+      "quantifiers": "Each n specifies an ordered board of n cells. Each occurrence of a unit square independently selects either Boolean color.",
+      "scope_and_credit": "The square and domino model realizes the normalized Pell sequence used in §3.6. The authors give other Pell interpretations in the paragraph preceding Proposition 3.45.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the source sum is a_0(1,0) = 1, and the empty destination also counts as one. The printed P(0) is zero.",
+      "clause": "corrected-pell-index",
+      "conclusion": "An equivalence yields equal finite counts. Decomposition of the destination by its first tile gives the shifted Pell count P(n+1), so the equality is a consequence stated in the manuscript.",
+      "definitions": "P(0) = 0 and P(1) = 1 with the §3.6 Pell recurrence. The number of Pell boards at length n follows that recurrence starting at 1 and 2.",
+      "dependencies": "The Lean target directly asserts the tiling equivalence. The numerical corollary uses finite cardinalities and the Pell recurrence, as explained in the manuscript context.",
+      "hypotheses": "For fixed n both tiling types are finite because positive lengths and the board size bound the number of tiles and each tile length.",
+      "nonvacuity": "The zero-length count distinguishes P(n+1) from the printed P(n) already at the first index, and length one gives the next count of two.",
+      "quantifiers": "The displayed consequence holds for every n ≥ 0. Its finite sum measures exactly the admissible index range of the source type.",
+      "scope_and_credit": "The proposition and combinatorial invitation are due to Davis and Simay. The dossier cites Simay for the shifted numerical identity and records the later TrureTuring bijection separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57838ad0388a2f7684f89c55dcec8eccac36aaaac7e46a32e599e813a319a4ac",
+  "repository": "lean4human/L4H-20261210-090032-A2B8-DavisSimayPellTilingBijection",
+  "reviewer_operation": "site-review-9_R866n1mU77_LNu5Xl8jVH042i3WtYNvTkwYXF_IlI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source audit covers the universal bijection request, the summand range, Definition 1.1 tile lengths and colors, the Definition 2.1 white suffix, the Pell board model, and the corrected Pell index. At any admissible index the source board size is n+1. At n=0 both types have one tiling. The Pell model recurrence derives the numerical corollary of the frozen equivalence, and the other requests in the same paper have separate source coordinates.",
+  "source_digest": "cac0377e670096171cd42439825033adfcc5e6cc87b3f66f00eb66db25b98be0",
+  "target_id": "proposition"
+}
