@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090032-A2B8-DavisSimayPellTilingBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 0$, construct a bijection between the disjoint union, over $0\\le i\\le\\lfloor n/4\\rfloor$, of the tilings counted by $a_{2i}(2i+1,n-4i)$ and the tilings of a $1\\times n$ board by unit squares and dominoes, with two choices of color for each square and one color for dominoes. Such a bijection gives the corrected form of Proposition 3.45,\n$$\nP(n+1)=\\sum_{i=0}^{\\lfloor n/4\\rfloor}a_{2i}(2i+1,n-4i).\n$$",
+          "title": "A bijection for the Davis–Simay Pell tiling sum",
+          "value": "A reversible correspondence explains the constrained tiling count and the Pell index shift for every board length."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，在以下两类铺法之间构造双射。一类是对所有 $0\\le i\\le\\lfloor n/4\\rfloor$，将 $a_{2i}(2i+1,n-4i)$ 所计数的铺法取不交并。另一类是用单位方砖和多米诺骨牌铺满 $1\\times n$ 棋盘的铺法。每块单位方砖可任选两种颜色之一，多米诺骨牌只有一种颜色。这个双射给出命题 3.45 校正后的等式\n$$\nP(n+1)=\\sum_{i=0}^{\\lfloor n/4\\rfloor}a_{2i}(2i+1,n-4i).\n$$",
+          "title": "Davis–Simay Pell 铺砖求和公式的双射证明",
+          "value": "对每种棋盘长度，可逆对应同时解释了受限铺法的计数及 Pell 数下标的偏移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Davis",
+          "Greg Simay"
+        ],
+        "locator": "§3.6, p. 16 (PDF p. 16), the paragraph immediately before Proposition 3.45 and the proposition. Definitions 1.1 and 2.1 on pp. 1 and 3 specify the source tilings.",
+        "path": "README.md",
+        "prior_credit": "Davis and Simay asked for a combinatorial proof and presented a generating-function argument with an index shift and an exponent in need of correction. Simay recorded the shifted numerical identity in 2018. The TrureTuring dossier gives an explicit bijection for all n ≥ 0 and records a Lean equivalence for those tilings.",
+        "revision": "2423b2ce1532b3e0e73f0ad654ea98fd2b645d1a",
+        "sha256": "cac0377e670096171cd42439825033adfcc5e6cc87b3f66f00eb66db25b98be0"
+      },
+      "state": "preparing",
+      "target_digest": "e9d4c1b670b2ceaf56df49a41db3464c18b04b933a016ce444a6c6e1500892c1"
+    }
+  }
 }
